@@ -11,7 +11,7 @@ void type(std::string subcommand){
   if (builtin){
     std::cout << subcommand << " is a shell builtin\n";
   }else{
-    std::cout << subcommand << ": command not found" << std::endl; 
+    std::cout << subcommand << ": not found" << std::endl; 
   }
 
 }
