@@ -4,10 +4,12 @@
 
 void type(std::string subcommand){
 
-  if (subcommand == "echo"){
-    std::cout << "echo is a shell builtin\n";
-  }else if (subcommand == "exit"){
-    std::cout << "exit is a shell builtin\n";
+
+  bool builtin = ((subcommand == "echo") ||(subcommand == "exit") 
+    || (subcommand == "type"));
+  
+  if (builtin){
+    std::cout << subcommand << " is a shell builtin\n";
   }else{
     std::cout << subcommand << ": command not found" << std::endl; 
   }
