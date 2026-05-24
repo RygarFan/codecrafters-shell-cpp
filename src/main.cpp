@@ -2,7 +2,7 @@
 #include <string>
 
 int main() {
-  std::string command;
+  
 
   // Flush after every std::cout / std:cerr
   std::cout << std::unitbuf;
@@ -10,7 +10,12 @@ int main() {
 
   // TODO: Uncomment the code below to pass the first stage
   std::cout << "$ ";
+  while (true){
+    std::string command;
 
-  std::cin >> command;
-  std::cout << command << ": command not found";
+    std::cin >> command;
+    std::cout << command << ": command not found" << std::endl;
+
+    std::cout << "$ ";
+  }
 }
