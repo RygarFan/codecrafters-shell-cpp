@@ -16,7 +16,7 @@ int main() {
 
     std::getline(std::cin, command);
 
-    if(command.substr(0, 5) == "exit "){ 
+    if(command == "exit"){ 
       break;
     }
     if(command.substr(0, 5) == "echo "){
