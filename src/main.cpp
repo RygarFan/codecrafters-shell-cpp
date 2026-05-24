@@ -13,12 +13,17 @@ int main() {
     std::cout << "$ ";
 
     std::string command;
+    std::string text;
 
-    std::getline(std::cin, command);
-    
+    std::getline(std::cin, command, ' ');
+    std::getline(std::cin, text);
+
     if(command == "exit"){ 
       break;
-    }else{ 
+    }
+    if(command == "echo"){
+      std::cout << text << std::endl;
+    }else{   
       std::cout << command << ": command not found" << std::endl;
     }
   }
