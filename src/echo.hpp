@@ -9,16 +9,44 @@ std::string collapse_spaces(const std::string& string){
     std::string result;
 
     bool previous_space = false;
+    bool in_quotes = false;
+    bool in_double_quotes = false;
 
     for (char c : string) {
         if (c == ' ') {
-            if (!previous_space){
+            if (!previous_space || in_quotes || in_double_quotes){
                 result += c;
             }
 
             previous_space = true;
         } else {
-            result += c;
+            if (c == '\''){
+
+                if (in_quotes) {
+                    in_quotes = false;
+                } else if (in_double_quotes) {
+                    result += c;
+                    in_quotes = false;
+                } else {
+                    in_quotes = true;
+                }
+
+            }else if (c == '\"') {
+
+                if (in_double_quotes) {
+                    in_double_quotes = false;
+                } else if (in_quotes) {
+                    result += c;
+                    in_double_quotes = false;
+                } 
+                else {
+                    in_double_quotes = true;
+                }
+
+            } else {
+                result += c;
+            }
+
             previous_space = false;
         }
     }
@@ -28,26 +56,7 @@ std::string collapse_spaces(const std::string& string){
 
 void echo(const std::string& subcommand){
 
-    std::string output = collapse_spaces(subcommand);
-
-    if (subcommand.substr(0, 1) == "'"){
-
-        std::stringstream ss(subcommand.substr(1));
-        std::string aux;
-
-        while (std::getline(ss, aux, '\'')){
-
-            std::cout << aux;
-
-        }
-        
-        std::cout << '\n';
-        
-    } else {
-
-        std::cout << output << '\n';
-        
-    }
+    std::cout << collapse_spaces(subcommand);
 
 }
 
