@@ -35,10 +35,10 @@ std::string collapse_spaces(const std::string& string){
 
             }else if (c == '\"') {
 
-                if (in_double_quotes) {
-                    in_double_quotes = false;
-                } else if (in_quotes || escaping) {
+                if (in_quotes || escaping) {
                     result += c;
+                    in_double_quotes = false;
+                } else if (in_double_quotes) {
                     in_double_quotes = false;
                 } 
                 else {
