@@ -55,7 +55,14 @@ std::string collapse_spaces(const std::string& string){
                     continue;
                 }
 
-            }else {
+            } else if (c == '$' || c == '`'){
+                if (in_double_quotes && escaping) {
+                    result += c;
+                }
+            } else {
+                if (escaping && in_double_quotes){
+                    result += '\\';
+                }
                 result += c;
             }
 
