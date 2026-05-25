@@ -83,10 +83,7 @@ int main() {
       std::filesystem::path p = find_in_path(command_name);
       
       if (!p.empty()){
-        std::string rest;
-        std::getline(ss, rest);
-        std::string execution = p.string() + " " + rest;
-        std::system(execution.c_str());
+        std::system(command.c_str());
       }else{
         std::cout << command << ": command not found" << std::endl;
       }      
