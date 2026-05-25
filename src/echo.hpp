@@ -26,7 +26,6 @@ std::string collapse_spaces(const std::string& string){
 
                 if (in_double_quotes || escaping) {
                     result += c;
-                    in_quotes = false;
                 } else if (in_quotes) {
                     in_quotes = false;
                 } else {
@@ -37,7 +36,6 @@ std::string collapse_spaces(const std::string& string){
 
                 if (in_quotes || escaping) {
                     result += c;
-                    in_double_quotes = false;
                 } else if (in_double_quotes) {
                     in_double_quotes = false;
                 } 
