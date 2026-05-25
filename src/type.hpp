@@ -9,7 +9,7 @@
 
 #include "files.hpp"
 
-void type(std::string subcommand){
+void type(const std::string& subcommand){
 
   std::unordered_set<std::string> commands = {
     "echo",

@@ -5,7 +5,28 @@
 #include <string>
 #include <sstream>
 
-void echo(std::string subcommand){
+std::string collapse_spaces(const std::string& string){
+    std::string result;
+
+    bool previous_space = false;
+
+    for (char c : string) {
+        if (c == ' ') {
+            if (!previous_space){
+                result += c;
+            }
+
+            previous_space = true;
+        } else {
+            result += c;
+            previous_space = false;
+        }
+    }
+
+    return result;
+}
+
+void echo(const std::string& subcommand){
 
     if (subcommand.substr(0, 1) == "'"){
 
@@ -15,8 +36,9 @@ void echo(std::string subcommand){
 
         std::cout << aux << '\n';
     } else {
+        std::string output = collapse_spaces(subcommand);
 
-        std::cout << subcommand << '\n';
+        std::cout << output << '\n';
         
     }
 
