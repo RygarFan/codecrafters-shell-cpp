@@ -61,7 +61,7 @@ void change_working_dir(const std::string& p){
 
 int find_last_quote(const std::string& input, char quote){
 
-  bool escaping = false;
+  bool escaping = true;
   int i = 0;
 
   for (char c : input) {
