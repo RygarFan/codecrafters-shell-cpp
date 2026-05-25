@@ -47,7 +47,7 @@ std::string collapse_spaces(const std::string& string){
 
             } else if (c == '\\') {
 
-                if (escaping) {
+                if (escaping || in_quotes) {
                     result += c;
                 } else {
                     escaping = true;
