@@ -28,15 +28,22 @@ std::string collapse_spaces(const std::string& string){
 
 void echo(const std::string& subcommand){
 
+    std::string output = collapse_spaces(subcommand);
+
     if (subcommand.substr(0, 1) == "'"){
 
         std::stringstream ss(subcommand.substr(1));
         std::string aux;
-        std::getline(ss, aux, '\'');
 
-        std::cout << aux << '\n';
+        while (std::getline(ss, aux, '\'')){
+
+            std::cout << aux;
+
+        }
+        
+        std::cout << '\n';
+        
     } else {
-        std::string output = collapse_spaces(subcommand);
 
         std::cout << output << '\n';
         
