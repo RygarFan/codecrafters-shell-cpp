@@ -68,7 +68,7 @@ int find_last_quote(const std::string& input, char quote){
 
     if (c == '\\' && !escaping) {
       escaping == true;
-    } else if (c == '\"' && !escaping) {
+    } else if (c == quote && !escaping) {
       break;
     } else {
       escaping = false;
