@@ -21,22 +21,26 @@ int main() {
 
     std::getline(std::cin, command);
 
-    if(command == "exit"){ 
+    if (command == "exit"){ 
       break;
     }
     if (command == "pwd") {
 
       std::cout << std::filesystem::current_path().string() << '\n';
 
-    }else if(command.substr(0, 5) == "echo "){
+    } else if (command.substr(0, 3) == "cd "){
+
+      change_working_dir(command.substr(3));
+
+    } else if (command.substr(0, 5) == "echo "){
 
       std::cout << command.substr(5) << '\n';
 
-    }else if (command.substr(0,5) == "type "){
+    } else if (command.substr(0,5) == "type "){
 
       type(command.substr(5));
 
-    }else{
+    } else {
       std::string command_name;
       std::stringstream ss(command);
       std::getline(ss, command_name, ' ');
@@ -47,7 +51,7 @@ int main() {
 
         std::system(command.c_str());
 
-      }else{
+      } else {
 
         std::cout << command << ": command not found" << '\n';
 

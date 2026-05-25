@@ -35,4 +35,15 @@ std::filesystem::path find_in_path(const std::string& command){
   return {};
 }
 
+void change_working_dir(const std::string& p){
+    try{
+        
+        std::filesystem::path pth(p);
+        std::filesystem::current_path(pth);
+
+    } catch (const std::filesystem::filesystem_error& e) {
+        std::cout << "cd: " << p << ": No such file or directory\n";
+    }
+}
+
 #endif
