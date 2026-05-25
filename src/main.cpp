@@ -42,12 +42,19 @@ int main() {
       type(command.substr(5));
 
     } else {
-      std::string command_name;
       std::stringstream ss(command);
-      std::getline(ss, command_name, ' ');
+      std::string command_name;
+
+      if (command.substr(0, 1) == "'"){
+        command_name = collapse_spaces(command.substr(0, find_last_quote(command, '\'')));
+      } else if (command.substr(0, 1) == "\""){
+        command_name = collapse_spaces(command.substr(0, find_last_quote(command, '\"')));
+      } else {
+        std::getline(ss, command_name, ' ');
+      }
 
       std::filesystem::path p = find_in_path(command_name);
-      
+
       if (!p.empty()){
 
         std::system(command.c_str());

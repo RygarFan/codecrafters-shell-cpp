@@ -59,4 +59,25 @@ void change_working_dir(const std::string& p){
     }
 }
 
+int find_last_quote(const std::string& input, char quote){
+
+  bool escaping = false;
+  int i = 0;
+
+  for (char c : input) {
+
+    if (c == '\\' && !escaping) {
+      escaping == true;
+    } else if (c == '\"' && !escaping) {
+      break;
+    } else {
+      escaping = false;
+    }
+
+    ++i;
+  }
+
+  return i;
+}
+
 #endif
