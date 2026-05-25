@@ -56,7 +56,7 @@ std::string collapse_spaces(const std::string& string){
 
 void echo(const std::string& subcommand){
 
-    std::cout << collapse_spaces(subcommand);
+    std::cout << collapse_spaces(subcommand) << '\n';
 
 }
 
