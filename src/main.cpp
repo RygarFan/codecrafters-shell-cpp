@@ -46,9 +46,9 @@ int main() {
       std::string command_name;
 
       if (command.substr(0, 1) == "'"){
-        command_name = collapse_spaces(command.substr(0, find_last_quote(command, '\'')));
+        command_name = collapse_spaces(command.substr(0, find_last_quote(command, '\'' + 1)));
       } else if (command.substr(0, 1) == "\""){
-        command_name = collapse_spaces(command.substr(0, find_last_quote(command, '\"')));
+        command_name = collapse_spaces(command.substr(0, find_last_quote(command, '\"' + 1)));
       } else {
         std::getline(ss, command_name, ' ');
       }
