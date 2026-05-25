@@ -24,10 +24,10 @@ std::string collapse_spaces(const std::string& string){
         } else {
             if (c == '\''){
 
-                if (in_quotes) {
-                    in_quotes = false;
-                } else if (in_double_quotes || escaping) {
+                if (in_double_quotes || escaping) {
                     result += c;
+                    in_quotes = false;
+                } else if (in_quotes) {
                     in_quotes = false;
                 } else {
                     in_quotes = true;
