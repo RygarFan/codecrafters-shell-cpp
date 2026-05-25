@@ -11,20 +11,22 @@ std::string collapse_spaces(const std::string& string){
     bool previous_space = false;
     bool in_quotes = false;
     bool in_double_quotes = false;
+    bool escaping = false;
 
     for (char c : string) {
         if (c == ' ') {
-            if (!previous_space || in_quotes || in_double_quotes){
+            if (!previous_space || in_quotes || in_double_quotes || escaping){
                 result += c;
             }
 
+            escaping = false;
             previous_space = true;
         } else {
             if (c == '\''){
 
                 if (in_quotes) {
                     in_quotes = false;
-                } else if (in_double_quotes) {
+                } else if (in_double_quotes || escaping) {
                     result += c;
                     in_quotes = false;
                 } else {
@@ -35,7 +37,7 @@ std::string collapse_spaces(const std::string& string){
 
                 if (in_double_quotes) {
                     in_double_quotes = false;
-                } else if (in_quotes) {
+                } else if (in_quotes || escaping) {
                     result += c;
                     in_double_quotes = false;
                 } 
@@ -43,10 +45,21 @@ std::string collapse_spaces(const std::string& string){
                     in_double_quotes = true;
                 }
 
-            } else {
+            } else if (c == '\\') {
+
+                if (escaping) {
+                    result += c;
+                } else {
+                    escaping = true;
+                    previous_space = false;
+                    continue;
+                }
+
+            }else {
                 result += c;
             }
 
+            escaping = false;
             previous_space = false;
         }
     }
