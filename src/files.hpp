@@ -37,9 +37,18 @@ std::filesystem::path find_in_path(const std::string& command){
 
 void change_working_dir(const std::string& p){
     try{
+
+      std::string aux;
+      if (p.substr(0, 1) == "~"){
+
+        aux = std::getenv("HOME") + p.substr(2);
+
+      } else {
+        aux = p;
+      }
         
-        std::filesystem::path pth(p);
-        std::filesystem::current_path(pth);
+      std::filesystem::path pth(aux);
+      std::filesystem::current_path(pth);
 
     } catch (const std::filesystem::filesystem_error& e) {
         std::cout << "cd: " << p << ": No such file or directory\n";
