@@ -39,7 +39,11 @@ void change_working_dir(const std::string& p){
     try{
 
       std::string aux;
-      if (p.substr(0, 1) == "~"){
+      if (p == "~") {
+
+        aux = std::getenv("HOME");
+
+      }else if (p.substr(0, 1) == "~"){
 
         aux = std::getenv("HOME") + p.substr(2);
 
@@ -51,7 +55,7 @@ void change_working_dir(const std::string& p){
       std::filesystem::current_path(pth);
 
     } catch (const std::filesystem::filesystem_error& e) {
-        std::cout << "cd: " << p << ": No such file or directory\n";
+      std::cout << "cd: " << p << ": No such file or directory\n";
     }
 }
 
