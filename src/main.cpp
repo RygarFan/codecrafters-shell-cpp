@@ -75,9 +75,21 @@ int main() {
       std::cout << command.substr(5) << std::endl;
     }else if (command.substr(0,5) == "type "){
       type(command.substr(5));
-    }
-    else{   
-      std::cout << command << ": command not found" << std::endl;
+    }else{
+      std::string command_name;
+      std::stringstream ss(command);
+      std::getline(ss, command_name, ' ');
+
+      std::filesystem::path p = find_in_path(command_name);
+      
+      if (!p.empty()){
+        std::string rest;
+        std::getline(ss, rest);
+        std::string execution = p.string() + " " + rest;
+        std::system(execution.c_str());
+      }else{
+        std::cout << command << ": command not found" << std::endl;
+      }      
     }
   }
 }
