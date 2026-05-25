@@ -3,6 +3,7 @@
 #include <string>
 #include <filesystem>
 
+#include "echo.hpp"
 #include "type.hpp"
 #include "files.hpp"
 
@@ -34,7 +35,7 @@ int main() {
 
     } else if (command.substr(0, 5) == "echo "){
 
-      std::cout << command.substr(5) << '\n';
+      echo(command.substr(5));
 
     } else if (command.substr(0,5) == "type "){
 
